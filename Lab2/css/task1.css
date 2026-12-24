@@ -1,0 +1,30 @@
+/* Задание 1. Только Flexbox и один цвет. */
+html {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.digits {
+  display: flex;
+  gap: min(5vw, 48px);
+  align-items: center;
+  justify-content: center;
+}
+.digit {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.row {
+  display: flex;
+  gap: 2px;
+}
+.square {
+  width: min(8vw, 48px);
+  height: min(8vw, 48px);
+  flex-shrink: 0;
+}
+.filled {
+  background-color: #222222;
+}

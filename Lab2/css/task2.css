@@ -1,0 +1,142 @@
+/* Вариант 7: макет из задания, высота ячейки 150px.
+   Все группы построены с помощью Flexbox. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background-color: #000000;
+  font-family: Arial, sans-serif;
+}
+.layout {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.group, .flex { display: flex; }
+.cell {
+  height: 150px;
+  min-width: 0;
+  border: 15px solid #000000;
+  color: #ffffff;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+/* Цвета из исходного задания. */
+.c10 { background: #CD5C5C; }
+.c11 { background: #DC143C; }
+.c12 { background: #8B0000; }
+.c20 { background: #FFC0CB; }
+.c21 { background: #FF69B4; }
+.c22 { background: #C71585; }
+.c30 { background: #ADFF2F; }
+.c31 { background: #00FF00; }
+.c32 { background: #32CD32; }
+.c33 { background: #00FA9A; }
+.c34 { background: #2E8B57; }
+.c35 { background: #006400; }
+.c36 { background: #9ACD32; }
+.c37 { background: #808000; }
+.c38 { background: #66CDAA; }
+.c39 { background: #556B2F; }
+.c40 { background: #008080; }
+.c50 { background: #FFA07A; }
+.c51 { background: #FF4500; }
+.c52 { background: #FFA500; }
+.c60 { background: #BC8F8F; }
+.c61 { background: #F4A460; }
+.c62 { background: #D2691E; }
+.c63 { background: #8B4513; }
+.c64 { background: #A52A2A; }
+.c65 { background: #800000; }
+
+/* Мобильная версия (320px–767px). */
+.red .c10 { width: calc(100% * 8 / 12); }
+.red .c11 { display: none; }
+.red .c12 { width: calc(100% * 4 / 12); }
+
+.pink { flex-direction: column; }
+.pink-pair { flex-direction: column; width: 100%; }
+.pink-pair .cell { width: 100%; }
+.pink .c22 { width: 100%; height: 300px; }
+
+.green { flex-direction: column; }
+.green-first { width: 100%; }
+.green-first .cell { width: calc(100% / 3); }
+.green-rest { flex-wrap: wrap; width: 100%; }
+.green-pair { flex-direction: column; width: 50%; }
+.green-pair .cell { width: 100%; }
+.green-pair.pair3 { flex-direction: row; width: 100%; }
+.green-pair.pair3 .cell { width: 50%; }
+.green-pair.pair4 { display: none; }
+
+.orange .spacer { display: none; }
+.orange .c50, .orange .c51 { width: 25%; }
+.orange .c52 { width: 50%; }
+
+.brown { flex-direction: column; }
+.brown-primary, .brown-secondary, .brown-pair { flex-direction: column; width: 100%; }
+.brown .cell { width: 100%; }
+
+/* Планшетная версия (768px–1199px). */
+@media (min-width: 768px) {
+  .cell { font-size: 14px; }
+  .red .c10, .red .c12 { width: 50%; }
+
+  .pink { flex-direction: row; }
+  .pink-pair { width: 50%; }
+  .pink .c22 { width: 50%; height: 300px; }
+
+  .green-rest { flex-wrap: nowrap; }
+  .green-pair, .green-pair.pair3, .green-pair.pair4 {
+    display: flex;
+    flex-direction: column;
+    width: 25%;
+  }
+  .green-pair.pair3 .cell { width: 100%; }
+
+  .orange .spacer { display: block; flex-shrink: 0; width: calc(100% / 12); }
+  .orange .c50, .orange .c51 { width: calc(100% * 2 / 12); }
+  .orange .c52 { width: calc(100% * 4 / 12); }
+
+  .brown { flex-direction: row; }
+  .brown-primary { width: calc(100% * 4 / 12); order: 2; }
+  .brown-secondary { flex-direction: row; width: calc(100% * 8 / 12); order: 1; }
+  .brown-pair { flex-direction: row; width: 50%; }
+  .brown-pair .cell { width: 50%; height: 300px; }
+}
+
+/* Десктопная версия (1200px и шире). */
+@media (min-width: 1200px) {
+  .cell { font-size: 16px; }
+  .red .c10, .red .c11 { display: flex; width: 25%; }
+  .red .c12 { width: 50%; }
+
+  .pink { flex-direction: column; }
+  .pink-pair { flex-direction: row; width: 100%; }
+  .pink-pair .c20 { width: calc(100% / 3); }
+  .pink-pair .c21 { width: calc(100% * 2 / 3); }
+  .pink .c22 { width: 100%; height: 150px; }
+
+  .green { flex-direction: row; }
+  .green-first { flex-direction: column; width: 25%; }
+  .green-first .cell { width: 100%; }
+  .green-rest { width: 75%; }
+  .green-pair .c34, .green-pair .c35,
+  .green-pair .c38, .green-pair .c39 { height: 300px; }
+
+  .orange .spacer.inner { width: calc(100% * 2 / 12); }
+  .orange .c50, .orange .c51 { width: calc(100% / 12); }
+  .orange .c52 { width: calc(100% * 4 / 12); }
+
+  .brown-primary { flex-direction: row; width: 50%; }
+  .brown-primary .cell { width: 50%; height: 300px; }
+  .brown-secondary { flex-direction: column; width: 50%; }
+  .brown-pair { width: 100%; }
+  .brown-pair .cell { height: 150px; }
+}
