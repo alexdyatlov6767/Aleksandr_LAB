@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Заявление о регистрации брака — Лабораторная № 6</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <p class="lab-info">Лабораторная работа № 6 · Вариант 7</p>
+      <h1>Заявление о регистрации брака</h1>
+      <p class="description">Учебная форма с проверкой полей. Используйте вымышленные данные. Заявление не отправляется на сервер.</p>
+    </header>
+
+    <form id="marriage-form" method="post" autocomplete="off" novalidate>
+      <fieldset>
+        <legend>Первый заявитель</legend>
+        <div class="field text-field">
+          <label for="name1">Фамилия, имя, отчество</label>
+          <input id="name1" name="name1" type="text" placeholder="Фамилия, имя, отчество *" required>
+        </div>
+        <div class="field">
+          <label for="birth1">Дата рождения</label>
+          <input id="birth1" name="birth1" type="date" required>
+        </div>
+        <div class="field text-field">
+          <label for="city1">Место рождения</label>
+          <input id="city1" name="city1" type="text" placeholder="Место рождения *" required>
+        </div>
+        <div class="field text-field">
+          <label for="citizenship1">Гражданство</label>
+          <input id="citizenship1" name="citizenship1" type="text" list="countries" placeholder="Гражданство *" required>
+        </div>
+        <div class="field text-field">
+          <label for="address1">Адрес проживания</label>
+          <input id="address1" name="address1" type="text" placeholder="Адрес проживания *" required>
+        </div>
+        <div class="field text-field">
+          <label for="document1">Серия и номер документа</label>
+          <input id="document1" name="document1" type="text" placeholder="Серия и номер документа *" required>
+        </div>
+        <div class="field">
+          <label for="status1">Семейное положение</label>
+          <select id="status1" name="status1" required>
+            <option value="" selected disabled>Выберите семейное положение</option>
+            <option value="never">Ранее в браке не состоял(а)</option>
+            <option value="divorced">Разведён(а)</option>
+            <option value="widowed">Вдовец / вдова</option>
+          </select>
+        </div>
+        <div class="field text-field">
+          <label for="surname1">Фамилия после регистрации</label>
+          <input id="surname1" name="surname1" type="text" placeholder="Фамилия после регистрации *" required>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Второй заявитель</legend>
+        <div class="field text-field">
+          <label for="name2">Фамилия, имя, отчество</label>
+          <input id="name2" name="name2" type="text" placeholder="Фамилия, имя, отчество *" required>
+        </div>
+        <div class="field">
+          <label for="birth2">Дата рождения</label>
+          <input id="birth2" name="birth2" type="date" required>
+        </div>
+        <div class="field text-field">
+          <label for="city2">Место рождения</label>
+          <input id="city2" name="city2" type="text" placeholder="Место рождения *" required>
+        </div>
+        <div class="field text-field">
+          <label for="citizenship2">Гражданство</label>
+          <input id="citizenship2" name="citizenship2" type="text" list="countries" placeholder="Гражданство *" required>
+        </div>
+        <div class="field text-field">
+          <label for="address2">Адрес проживания</label>
+          <input id="address2" name="address2" type="text" placeholder="Адрес проживания *" required>
+        </div>
+        <div class="field text-field">
+          <label for="document2">Серия и номер документа</label>
+          <input id="document2" name="document2" type="text" placeholder="Серия и номер документа *" required>
+        </div>
+        <div class="field">
+          <label for="status2">Семейное положение</label>
+          <select id="status2" name="status2" required>
+            <option value="" selected disabled>Выберите семейное положение</option>
+            <option value="never">Ранее в браке не состоял(а)</option>
+            <option value="divorced">Разведён(а)</option>
+            <option value="widowed">Вдовец / вдова</option>
+          </select>
+        </div>
+        <div class="field text-field">
+          <label for="surname2">Фамилия после регистрации</label>
+          <input id="surname2" name="surname2" type="text" placeholder="Фамилия после регистрации *" required>
+        </div>
+      </fieldset>
+
+      <datalist id="countries">
+        <option value="Беларусь"></option>
+        <option value="Россия"></option>
+        <option value="Казахстан"></option>
+        <option value="Армения"></option>
+        <option value="Другое"></option>
+      </datalist>
+
+      <fieldset>
+        <legend>Сведения о регистрации</legend>
+        <div class="field text-field">
+          <label for="office">Наименование органа ЗАГС</label>
+          <input id="office" name="office" type="text" placeholder="Наименование органа ЗАГС *" required>
+        </div>
+        <div class="field">
+          <label for="marriage-date">Желаемая дата регистрации</label>
+          <input id="marriage-date" name="marriage-date" type="date" required>
+        </div>
+        <div class="field">
+          <label for="marriage-time">Желаемое время</label>
+          <input id="marriage-time" name="marriage-time" type="time">
+        </div>
+        <div class="field radio-field">
+          <span id="format-label" class="field-label">Формат регистрации *</span>
+          <div class="options" role="group" aria-labelledby="format-label">
+            <label class="choice"><input id="format-ceremony" name="format" type="radio" value="ceremony" required> Торжественная</label>
+            <label class="choice"><input id="format-regular" name="format" type="radio" value="regular"> Неторжественная</label>
+          </div>
+        </div>
+        <div class="field text-field">
+          <label for="phone">Контактный телефон</label>
+          <input id="phone" name="phone" type="tel" placeholder="Контактный телефон *" required>
+        </div>
+        <div class="field text-field">
+          <label for="email">Электронная почта</label>
+          <input id="email" name="email" type="email" placeholder="Электронная почта *" required>
+        </div>
+        <div class="field text-field textarea-field">
+          <label for="comment">Дополнительная информация</label>
+          <textarea id="comment" name="comment" rows="3" placeholder="Дополнительная информация (необязательно)"></textarea>
+        </div>
+      </fieldset>
+
+      <fieldset class="confirm-fieldset">
+        <legend>Подтверждение</legend>
+        <label class="choice consent"><input id="agreement" name="agreement" type="checkbox" required> Оба заявителя подтверждают своё добровольное согласие на регистрацию брака.</label>
+        <label class="choice consent"><input id="demo" name="demo" type="checkbox" required> Я использую вымышленные данные для учебной работы.</label>
+      </fieldset>
+
+      <div class="form-footer">
+        <p class="required-note">* Обязательные поля. В имени укажите не менее двух слов, в документе — 5–20 символов и не менее 4 цифр, в телефоне — 7–15 цифр. Желаемое время и комментарий необязательны.</p>
+        <div class="actions">
+          <button type="reset" class="secondary">Очистить</button>
+          <button id="submit-button" type="submit" class="primary" disabled>Вывести заявление</button>
+        </div>
+        <output id="result" form="marriage-form" role="status" aria-live="polite"></output>
+      </div>
+    </form>
+
+    <section id="summary" class="summary" aria-labelledby="summary-title" hidden>
+      <h2 id="summary-title" tabindex="-1">Заполненное заявление</h2>
+      <p class="summary-note">Данные успешно проверены. Поля формы очищены. Данные не отправлены.</p>
+      <div id="summary-content"></div>
+      <button id="hide-summary" type="button" class="secondary">Скрыть заявление</button>
+    </section>
+  </main>
+  <script src="js/validation.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
