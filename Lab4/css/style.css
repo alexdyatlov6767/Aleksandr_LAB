@@ -1,0 +1,209 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #edf2f2;
+  color: #233b42;
+  font: 15px/1.5 Arial, Helvetica, sans-serif;
+}
+.page { max-width: 1000px; width: 94%; margin: 28px auto; }
+header { padding: 8px 0 20px; }
+.lab-info { color: #4a747c; font-weight: bold; margin: 0 0 5px; }
+h1 { font-size: 30px; margin: 0; line-height: 1.25; }
+h2 { font-size: 21px; margin: 0 0 8px; }
+.task {
+  background: white;
+  border: 1px solid #d5e0e0;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.description { color: #5a6c72; margin: 0 0 14px; }
+.task > .description:last-child { margin-bottom: 0; }
+
+/* Задание 1. Все детали паровоза — div и геометрические формы CSS. */
+.train-scene {
+  position: relative;
+  aspect-ratio: 900 / 420;
+  overflow: hidden;
+  border: 1px solid #c5dcd9;
+  border-radius: 8px;
+  isolation: isolate;
+  background-color: #bde3ed;
+}
+.train-scene > div { position: absolute; }
+.sun { left: 80%; top: 8%; width: 9%; height: 19.3%; background: #f9d477; border-radius: 50%; }
+.cloud { height: 8%; width: 15%; border-radius: 80px; background: #f8fcff; }
+.cloud::before, .cloud::after { content: ""; position: absolute; border-radius: 50%; background: inherit; }
+.cloud::before { width: 41%; height: 160%; left: 15%; top: -60%; }
+.cloud::after { width: 45%; height: 190%; left: 40%; top: -90%; }
+.cloud-a { left: 8%; top: 14%; }
+.cloud-b { left: 68%; top: 24%; width: 15%; }
+.hill { background: #8fb9a0; border-radius: 50% 50% 0 0; height: 45%; width: 75%; }
+.hill-a { left: -12%; top: 42%; transform: rotate(-5deg); }
+.hill-b { left: 43%; top: 43%; background: #77aa91; transform: rotate(7deg); }
+.ground { background: #85b481; top: 74%; left: 0; width: 100%; height: 26%; }
+.track-bed { left: 0; top: 84%; width: 100%; height: 10%; background: #b8a89b; }
+.track-ties {
+  left: 0; top: 85%; width: 100%; height: 8%;
+  background: repeating-linear-gradient(90deg, #70554c 0 2%, transparent 2% 5%);
+}
+.rail { width: 100%; height: 1.9%; background: #5c6268; left: 0; }
+.rail-a { top: 83.6%; }
+.rail-b { top: 91.8%; }
+.smoke { background: #e7eef0; border-radius: 50%; opacity: .8; }
+.smoke-a { left: 65%; top: 13%; width: 6.5%; height: 13.9%; }
+.smoke-b { left: 60%; top: 4%; width: 8%; height: 17.1%; }
+.smoke-c { left: 52.5%; top: 1%; width: 9%; height: 16%; }
+.tender-chassis { left: 10%; top: 69%; width: 20%; height: 5%; border-radius: 2px; background: #454650; }
+.tender { left: 11%; top: 47%; width: 18%; height: 23%; background: #2a5a52; border: 2px solid #20463f; border-radius: 5px 5px 12px 12px; }
+.coal { background: #3e454a; border-radius: 50% 40% 15% 10%; }
+.coal-a { left: 12%; top: 43%; width: 7%; height: 8%; }
+.coal-b { left: 17%; top: 40%; width: 8%; height: 11%; }
+.coal-c { left: 23%; top: 44%; width: 5%; height: 7%; }
+.tender-stripe { left: 11%; top: 54%; width: 18%; height: 2%; background: #d3b46b; }
+.coupling { left: 29%; top: 70%; width: 6%; height: 3%; background: #44444a; }
+.engine-chassis { left: 33%; top: 67%; width: 50%; height: 7%; background: #8c3736; border-radius: 3px; }
+.cab { left: 34%; top: 34%; width: 17%; height: 36%; background: #24574e; border: 2px solid #1d423c; border-radius: 5px 5px 0 0; }
+.cab-roof { left: 32%; top: 30.5%; width: 21%; height: 6.2%; background: #393e46; border-radius: 60% 60% 10% 10%; }
+.cab-window { left: 36.3%; top: 39.5%; width: 7.5%; height: 16%; border: 3px solid #d3b46b; border-radius: 5px; background: #b0dce8; }
+.cab-door { left: 44%; top: 51%; width: 4.7%; height: 17%; background: #31695c; border: 2px solid #20483e; }
+.boiler { left: 48%; top: 44%; width: 27%; height: 25%; background: #38796a; border: 2px solid #20483e; border-radius: 12% 12% 13% 13%; }
+.boiler-band { width: 1.3%; top: 44%; height: 25%; background: #244b43; }
+.band-a { left: 54%; }
+.band-b { left: 64%; }
+.boiler-front { left: 71.8%; top: 44%; width: 8.5%; height: 25%; background: #3e424b; border-radius: 20% 44% 44% 20%; }
+.front-disc { left: 78%; top: 46%; width: 3.9%; height: 21%; background: #2a3139; border-radius: 50%; }
+.headlamp { left: 77%; top: 38%; width: 6%; height: 8%; background: #eac765; border: 2px solid #4d5054; border-radius: 3px 8px 8px 3px; }
+.steam-dome { left: 55%; top: 35.5%; width: 6.5%; height: 9%; border-radius: 50% 50% 0 0; background: #d3b46b; border: 2px solid #9a7b42; }
+.chimney-base { left: 66.5%; top: 40%; width: 8%; height: 5%; border-radius: 4px; background: #343841; }
+.chimney { left: 68%; top: 23%; width: 5%; height: 19%; background: #393e46; transform: perspective(90px) rotateX(-3deg); }
+.chimney-top { left: 66%; top: 21%; width: 9%; height: 5%; background: #30353d; border-radius: 3px; }
+.buffer { left: 80%; top: 66%; width: 5%; height: 5%; border-radius: 3px; background: #9c4140; }
+.cowcatcher { left: 80%; top: 70%; width: 10%; height: 12.5%; background: #a33e3c; clip-path: polygon(0 0, 40% 0, 100% 100%, 0 100%); }
+.wheel { border-radius: 50%; background: #b94d47; border: 3px solid #3b4149; }
+.wheel::before { content: ""; position: absolute; inset: 20%; border-radius: 50%; border: 2px solid #e4a393; }
+.wheel::after { content: ""; position: absolute; inset: 40%; border-radius: 50%; background: #d3b46b; }
+.tender-wheel { width: 7%; height: 15%; top: 69%; }
+.tw1 { left: 12%; }
+.tw2 { left: 21%; }
+.drive-wheel { width: 10%; height: 21.43%; top: 63.5%; }
+.dw1 { left: 37%; }
+.dw2 { left: 49%; }
+.dw3 { left: 61%; }
+.connecting-rod { left: 42%; top: 73%; width: 24%; height: 3%; border-radius: 9px; background: #d4ae71; border: 1px solid #82653d; }
+.small-wheel { width: 6.6%; height: 14.14%; top: 70.7%; left: 74%; }
+
+/* Задание 2. Анимация движения шести атомов и смены связей. */
+.equation { font-size: 25px; font-weight: 700; color: #245a68; margin: 3px 0 10px; }
+.equation sub { font-size: 65%; }
+.pause-input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+.pause-button {
+  display: inline-block;
+  background: #245a68;
+  color: white;
+  border-radius: 6px;
+  padding: 9px 16px;
+  cursor: pointer;
+  font-weight: 700;
+  margin-bottom: 12px;
+  transition: background-color .25s ease, transform .2s ease;
+}
+.pause-button:hover { background-color: #367988; transform: translateY(-2px); }
+.pause-input:focus-visible + .pause-button { outline: 3px solid #8cc7cb; outline-offset: 3px; }
+.pause-text { display: none; }
+.pause-input:checked + .pause-button .play-text { display: none; }
+.pause-input:checked + .pause-button .pause-text { display: inline; }
+.reaction-scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  background: #eaf3f3;
+  border-radius: 8px;
+  border: 1px solid #d4e4e6;
+  overflow: hidden;
+}
+.motion { position: absolute; inset: 0; animation: cycle-fade 10s linear infinite; }
+.phase { position: absolute; left: 0; top: 7%; width: 100%; text-align: center; font-size: clamp(10px, 2.1vw, 15px); font-weight: 700; color: #45636d; }
+.phase-start { animation: phase-start 10s linear infinite; }
+.phase-middle { animation: phase-middle 10s linear infinite; }
+.phase-end { animation: phase-end 10s linear infinite; }
+.atom {
+  position: absolute;
+  z-index: 2;
+  left: var(--sx);
+  top: var(--sy);
+  width: 6.4%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid rgba(0,0,0,.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: clamp(11px, 2.5vw, 21px);
+  transform: translate(-50%, -50%);
+  animation: atom-motion 10s ease-in-out infinite;
+}
+.hydrogen { background: #f8fcff; color: #37606b; }
+.oxygen { background: #d34a4e; color: white; }
+.atom.oxygen { width: 8.5%; }
+.h1 { --sx: 17%; --sy: 55%; --mx: 24%; --my: 37%; --ex: 22%; --ey: 40%; }
+.h2 { --sx: 25%; --sy: 55%; --mx: 40%; --my: 36%; --ex: 38%; --ey: 40%; }
+.o1 { --sx: 45%; --sy: 55%; --mx: 40%; --my: 68%; --ex: 30%; --ey: 67%; }
+.o2 { --sx: 55%; --sy: 55%; --mx: 60%; --my: 68%; --ex: 70%; --ey: 67%; }
+.h3 { --sx: 75%; --sy: 55%; --mx: 60%; --my: 36%; --ex: 62%; --ey: 40%; }
+.h4 { --sx: 83%; --sy: 55%; --mx: 76%; --my: 37%; --ex: 78%; --ey: 40%; }
+.bond {
+  position: absolute;
+  z-index: 1;
+  height: 2.5%;
+  background: #82949e;
+  border-radius: 4px;
+  transform-origin: left center;
+}
+.initial-bond { top: 55%; width: 8%; transform: translateY(-50%); animation: old-bond 10s linear infinite; }
+.initial-h1 { left: 17%; }
+.initial-o { left: 45%; width: 10%; }
+.initial-h2 { left: 75%; }
+.final-bond { top: 67%; width: 12.05%; opacity: 0; animation: new-bond 10s linear infinite; }
+.water1-left { left: 30%; transform: translateY(-50%) rotate(-131.6deg); }
+.water1-right { left: 30%; transform: translateY(-50%) rotate(-48.4deg); }
+.water2-left { left: 70%; transform: translateY(-50%) rotate(-131.6deg); }
+.water2-right { left: 70%; transform: translateY(-50%) rotate(-48.4deg); }
+.pause-input:checked ~ .reaction-scene .motion,
+.pause-input:checked ~ .reaction-scene .motion * { animation-play-state: paused; }
+
+@keyframes atom-motion {
+  0%, 20% { left: var(--sx); top: var(--sy); transform: translate(-50%, -50%) scale(1); }
+  43% { left: var(--mx); top: var(--my); transform: translate(-50%, -50%) scale(1.06); }
+  65%, 96% { left: var(--ex); top: var(--ey); transform: translate(-50%, -50%) scale(1); }
+  100% { left: var(--sx); top: var(--sy); transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes old-bond { 0%, 17% { opacity: 1; } 30%, 100% { opacity: 0; } }
+@keyframes new-bond { 0%, 55% { opacity: 0; } 65%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes phase-start { 0%, 17% { opacity: 1; } 25%, 100% { opacity: 0; } }
+@keyframes phase-middle { 0%, 20%, 63%, 100% { opacity: 0; } 30%, 54% { opacity: 1; } }
+@keyframes phase-end { 0%, 55% { opacity: 0; } 65%, 100% { opacity: 1; } }
+@keyframes cycle-fade { 0%, 91% { opacity: 1; } 96%, 99% { opacity: 0; } 100% { opacity: 1; } }
+.legend { display: flex; flex-wrap: wrap; gap: 12px 22px; margin: 14px 0; }
+.legend span { display: flex; align-items: center; gap: 7px; }
+.legend-dot { border: 1px solid #9aa8ad; width: 17px; height: 17px; border-radius: 50%; }
+
+@media (max-width: 600px) {
+  .page { width: 94%; margin: 14px auto; }
+  .task { padding: 14px; }
+  h1 { font-size: 24px; }
+  h2 { font-size: 18px; }
+  .equation { font-size: 21px; }
+  .description { font-size: 14px; }
+  .train-scene > div, .train-scene .wheel::before { border-width: 1px; }
+  .reaction-scene { aspect-ratio: 3 / 1; }
+  .atom { border-width: 1px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion, .motion * { animation: none; }
+  .atom { left: var(--ex); top: var(--ey); }
+  .initial-bond, .phase-start, .phase-middle { opacity: 0; }
+  .final-bond, .phase-end { opacity: 1; }
+  .pause-input, .pause-button { display: none; }
+}

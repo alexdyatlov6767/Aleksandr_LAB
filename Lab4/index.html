@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторная работа № 4 — Вариант 7</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page">
+    <header>
+      <p class="lab-info">Лабораторная работа № 4 · Вариант 7</p>
+      <h1>Графика и анимация с CSS</h1>
+    </header>
+
+    <section class="task">
+      <h2>Задание 1. Паровоз</h2>
+      <p class="description">Рисунок составлен из прямоугольников, кругов, овалов и треугольников, оформленных средствами CSS.</p>
+      <div class="train-scene" role="img" aria-label="Зелёный паровоз с угольным тендером, трубой, кабиной и красными колёсами на железнодорожных путях">
+        <div class="sun"></div>
+        <div class="cloud cloud-a"></div>
+        <div class="cloud cloud-b"></div>
+        <div class="hill hill-a"></div>
+        <div class="hill hill-b"></div>
+        <div class="ground"></div>
+        <div class="track-bed"></div>
+        <div class="track-ties"></div>
+        <div class="rail rail-a"></div>
+        <div class="rail rail-b"></div>
+
+        <div class="smoke smoke-a"></div>
+        <div class="smoke smoke-b"></div>
+        <div class="smoke smoke-c"></div>
+
+        <div class="tender-chassis"></div>
+        <div class="tender"></div>
+        <div class="coal coal-a"></div>
+        <div class="coal coal-b"></div>
+        <div class="coal coal-c"></div>
+        <div class="tender-stripe"></div>
+        <div class="tender-wheel tw1 wheel"></div>
+        <div class="tender-wheel tw2 wheel"></div>
+        <div class="coupling"></div>
+
+        <div class="engine-chassis"></div>
+        <div class="cab"></div>
+        <div class="cab-roof"></div>
+        <div class="cab-window"></div>
+        <div class="cab-door"></div>
+        <div class="boiler"></div>
+        <div class="boiler-band band-a"></div>
+        <div class="boiler-band band-b"></div>
+        <div class="boiler-front"></div>
+        <div class="front-disc"></div>
+        <div class="headlamp"></div>
+        <div class="steam-dome"></div>
+        <div class="chimney-base"></div>
+        <div class="chimney"></div>
+        <div class="chimney-top"></div>
+        <div class="buffer"></div>
+        <div class="cowcatcher"></div>
+
+        <div class="drive-wheel dw1 wheel"></div>
+        <div class="drive-wheel dw2 wheel"></div>
+        <div class="drive-wheel dw3 wheel"></div>
+        <div class="connecting-rod"></div>
+        <div class="small-wheel wheel"></div>
+      </div>
+    </section>
+
+    <section class="task reaction-task">
+      <h2>Задание 2. Получение молекул воды</h2>
+      <p class="equation">O<sub>2</sub> + 2H<sub>2</sub> → 2H<sub>2</sub>O</p>
+      <p class="description">Модель показывает разрыв исходных связей, перемещение атомов и образование двух молекул воды.</p>
+
+      <input class="pause-input" type="checkbox" id="pause">
+      <label class="pause-button" for="pause"><span class="play-text">Приостановить</span><span class="pause-text">Продолжить</span></label>
+
+      <div class="reaction-scene" role="img" aria-label="Анимация двух молекул водорода и одной молекулы кислорода, образующих две молекулы воды">
+        <div class="motion">
+          <div class="phase phase-start">Исходные молекулы: H₂ + O₂ + H₂</div>
+          <div class="phase phase-middle">Перестройка химических связей</div>
+          <div class="phase phase-end">Две молекулы воды: 2H₂O</div>
+
+          <div class="bond initial-bond initial-h1"></div>
+          <div class="bond initial-bond initial-o"></div>
+          <div class="bond initial-bond initial-h2"></div>
+
+          <div class="bond final-bond water1-left"></div>
+          <div class="bond final-bond water1-right"></div>
+          <div class="bond final-bond water2-left"></div>
+          <div class="bond final-bond water2-right"></div>
+
+          <div class="atom hydrogen h1">H</div>
+          <div class="atom hydrogen h2">H</div>
+          <div class="atom oxygen o1">O</div>
+          <div class="atom oxygen o2">O</div>
+          <div class="atom hydrogen h3">H</div>
+          <div class="atom hydrogen h4">H</div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span><i class="legend-dot hydrogen"></i> Водород (H)</span>
+        <span><i class="legend-dot oxygen"></i> Кислород (O)</span>
+      </div>
+      <p class="description">Число атомов сохраняется: четыре атома водорода и два атома кислорода.</p>
+    </section>
+  </main>
+</body>
+</html>
