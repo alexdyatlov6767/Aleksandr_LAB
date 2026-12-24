@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="История, особенности и примеры кода языка Ruby. Лабораторная работа № 1, вариант 7.">
+  <title>Ruby — язык программирования | Lab1</title>
+  <link rel="icon" type="image/png" href="images/marker.png">
+  <link rel="stylesheet" href="normalize.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-content">
+      <div>
+        <p class="eyebrow">Лабораторная работа № 1 · Вариант 7</p>
+        <h1>Ruby — язык программирования</h1>
+        <p class="intro">История создания, особенности языка и первые программы.</p>
+      </div>
+      <img class="header-mark" src="images/marker.png" alt="">
+    </div>
+  </header>
+
+  <main class="container article-container">
+    <nav class="contents" aria-label="Содержание">
+      <h2>Содержание</h2>
+      <ol>
+        <li><a href="#history">История создания</a></li>
+        <li><a href="#overview">Краткий обзор языка</a></li>
+        <li><a href="#examples">Примеры кода</a></li>
+        <li><a href="#sources">Источники</a></li>
+        <li><a href="#formatting">Использованные теги и CSS-свойства</a></li>
+      </ol>
+    </nav>
+
+    <article>
+      <section id="history">
+        <h2>1. История создания</h2>
+        <figure class="image-left">
+          <img src="images/history.png" alt="Иллюстрация компьютера с терминалом в стиле 1990-х годов">
+          <figcaption>Начало истории Ruby — 1990-е годы.</figcaption>
+        </figure>
+        <p>Язык <strong>Ruby</strong> был создан японским программистом Юкихиро Мацумото, известным под псевдонимом <i>Matz</i>. Разработка началась в 1993 году, а первая публичная версия появилась в <time datetime="1995">1995 году</time>.</p>
+        <p>Мацумото стремился создать язык, на котором человеку было бы удобно выражать свои идеи. При проектировании Ruby он использовал опыт таких языков, как Perl, Smalltalk, Eiffel, Ada и Lisp.</p>
+        <p>Название Ruby переводится с английского как <em>рубин</em>. С развитием сообщества язык стал применяться для веб-разработки, обработки текста и автоматизации. Важную роль в росте его популярности сыграл фреймворк <a href="https://rubyonrails.org/">Ruby on Rails</a>.</p>
+        <p>Ruby распространяется свободно. Исходный код языка доступен разработчикам, которые могут участвовать в его развитии.</p>
+        <aside class="note"><strong>Интересный факт:</strong> Ruby сочетает идеи объектно-ориентированного и функционального программирования.</aside>
+      </section>
+
+      <section id="overview">
+        <h2>2. Краткий обзор языка</h2>
+        <figure class="image-right">
+          <img src="images/ruby.png" alt="Иллюстрация красного огранённого рубина">
+          <figcaption>Рубин — символ названия языка.</figcaption>
+        </figure>
+        <p>Ruby — высокоуровневый язык с динамической типизацией. В нём практически все значения являются объектами: числа, строки, массивы и даже логические значения.</p>
+        <p>Синтаксис построен на читаемых ключевых словах. Например, метод объявляется с помощью <code>def</code>, а его определение завершается словом <code>end</code>. Переменные не требуют явного указания типа.</p>
+        <h3>Основные особенности</h3>
+        <ul class="standard-list">
+          <li>Объектно-ориентированное программирование (<abbr title="Объектно-ориентированное программирование">ООП</abbr>).</li>
+          <li>Динамическая типизация.</li>
+          <li>Поддержка блоков, итераторов и модулей.</li>
+          <li>Автоматическое управление памятью.</li>
+          <li>Удобная работа со строками и коллекциями.</li>
+        </ul>
+        <h3 class="clear">Основные типы данных</h3>
+        <div class="table-wrap">
+          <table class="t1">
+            <caption>Таблица 1 — Типы данных в Ruby</caption>
+            <thead>
+              <tr><th scope="col">№</th><th scope="col">Класс</th><th scope="col">Назначение</th><th scope="col">Пример</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">1</th><td><code>Integer</code></td><td>Целое число</td><td><code>42</code></td></tr>
+              <tr><th scope="row">2</th><td><code>Float</code></td><td>Число с плавающей точкой</td><td><code>3.14</code></td></tr>
+              <tr><th scope="row">3</th><td><code>String</code></td><td>Строка</td><td><code>"Ruby"</code></td></tr>
+              <tr><th scope="row">4</th><td><code>Array</code></td><td>Массив</td><td><code>[1, 2, 3]</code></td></tr>
+              <tr><th scope="row">5</th><td><code>Hash</code></td><td>Пары «ключ — значение»</td><td><code>{name: "Ruby"}</code></td></tr>
+              <tr><th scope="row">6</th><td><code>TrueClass / FalseClass</code></td><td>Логические значения</td><td><code>true / false</code></td></tr>
+              <tr><th scope="row">7</th><td><code>NilClass</code></td><td>Отсутствие значения</td><td><code>nil</code></td></tr>
+            </tbody>
+            <tfoot><tr><th colspan="4">Примеры базовых классов Ruby</th></tr></tfoot>
+          </table>
+        </div>
+
+        <h3>Где применяется Ruby</h3>
+        <ul class="picture-list">
+          <li>Создание веб-сайтов и веб-приложений.</li>
+          <li>Автоматизация повторяющихся задач.</li>
+          <li>Обработка текстовых файлов и данных.</li>
+          <li>Написание тестов и утилит командной строки.</li>
+        </ul>
+        <p>Чтобы запускать программы, можно использовать интерпретатор Ruby или интерактивную консоль <abbr title="Interactive Ruby">IRB</abbr>.</p>
+        <figure class="image-center">
+          <img src="images/workflow.png" alt="Схема: исходный код Ruby, интерпретатор, результат выполнения">
+          <figcaption>Путь от исходного кода к результату выполнения.</figcaption>
+        </figure>
+        <p>Далее рассмотрим несколько простых <a href="#examples">примеров кода</a>.</p>
+      </section>
+
+      <section id="examples">
+        <h2>3. Примеры кода</h2>
+        <h3>Пример 1. Вывод сообщения</h3>
+        <p>Метод <code>puts</code> выводит строку и добавляет перевод строки.</p>
+        <pre class="code-block"><code><span class="comment"># Первая программа</span>
+<span class="builtin">puts</span> <span class="string">"Привет, Ruby!"</span></code></pre>
+        <p class="output">Результат: <samp>Привет, Ruby!</samp></p>
+
+        <h3>Пример 2. Работа с массивом</h3>
+        <p>Метод <code>each</code> перебирает элементы массива, передавая каждый элемент в блок.</p>
+        <pre class="code-block"><code><span class="variable">numbers</span> = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]
+numbers.<span class="method">each</span> <span class="keyword">do</span> |n|
+  <span class="builtin">puts</span> n * <span class="number">2</span>
+<span class="keyword">end</span></code></pre>
+        <p class="output">Результат: <samp>2, 4, 6</samp> (каждое число в отдельной строке).</p>
+
+        <h3>Пример 3. Класс и объект</h3>
+        <p>Класс описывает свойства и поведение объекта. Переменная <code>@name</code> хранит имя конкретного экземпляра.</p>
+        <pre class="code-block"><code><span class="keyword">class</span> <span class="constant">Student</span>
+  <span class="keyword">def</span> <span class="method">initialize</span>(name)
+    <span class="variable">@name</span> = name
+  <span class="keyword">end</span>
+
+  <span class="keyword">def</span> <span class="method">greet</span>
+    <span class="string">"Привет, </span><span class="interpolation">#{<span class="variable">@name</span>}</span><span class="string">!"</span>
+  <span class="keyword">end</span>
+<span class="keyword">end</span>
+
+student = <span class="constant">Student</span>.<span class="method">new</span>(<span class="string">"Анна"</span>)
+<span class="builtin">puts</span> student.<span class="method">greet</span></code></pre>
+        <p class="output">Результат: <samp>Привет, Анна!</samp></p>
+
+        <details class="note">
+          <summary>Как запустить примеры</summary>
+          <p>Установите Ruby, сохраните пример в файл <code>main.rb</code>, откройте терминал и введите <kbd>ruby main.rb</kbd>. Нажмите <kbd>Enter</kbd>.</p>
+        </details>
+      </section>
+
+      <section id="sources">
+        <h2>4. Источники</h2>
+        <ul class="standard-list">
+          <li><a href="https://www.ruby-lang.org/en/about/">Официальный сайт Ruby — о языке</a>.</li>
+          <li><a href="https://www.ruby-lang.org/en/documentation/quickstart/">Ruby in Twenty Minutes — введение</a>.</li>
+          <li><a href="https://www.ruby-lang.org/en/documentation/faq/1/">Официальный FAQ Ruby</a>.</li>
+          <li><a href="https://www.the-art-of-web.com/html/table-markup/">Пример оформления таблицы из задания</a>.</li>
+          <li><a href="https://necolas.github.io/normalize.css/">Normalize.css</a>.</li>
+        </ul>
+      </section>
+
+      <section id="formatting">
+        <h2>5. Использованные теги и CSS-свойства</h2>
+        <p>Перечень HTML-элементов страницы и CSS-свойств из файла style.css (без правил библиотеки normalize.css).</p>
+        <dl class="inventory">
+          <dt><strong>HTML-теги (<span id="tag-count">50</span>)</strong></dt>
+          <dd class="tokens"><code>&lt;a&gt;</code> <code>&lt;abbr&gt;</code> <code>&lt;article&gt;</code> <code>&lt;aside&gt;</code> <code>&lt;body&gt;</code> <code>&lt;caption&gt;</code> <code>&lt;code&gt;</code> <code>&lt;dd&gt;</code> <code>&lt;details&gt;</code> <code>&lt;div&gt;</code> <code>&lt;dl&gt;</code> <code>&lt;dt&gt;</code> <code>&lt;em&gt;</code> <code>&lt;figcaption&gt;</code> <code>&lt;figure&gt;</code> <code>&lt;footer&gt;</code> <code>&lt;h1&gt;</code> <code>&lt;h2&gt;</code> <code>&lt;h3&gt;</code> <code>&lt;head&gt;</code> <code>&lt;header&gt;</code> <code>&lt;hr&gt;</code> <code>&lt;html&gt;</code> <code>&lt;i&gt;</code> <code>&lt;img&gt;</code> <code>&lt;kbd&gt;</code> <code>&lt;li&gt;</code> <code>&lt;link&gt;</code> <code>&lt;main&gt;</code> <code>&lt;meta&gt;</code> <code>&lt;nav&gt;</code> <code>&lt;ol&gt;</code> <code>&lt;p&gt;</code> <code>&lt;pre&gt;</code> <code>&lt;samp&gt;</code> <code>&lt;section&gt;</code> <code>&lt;small&gt;</code> <code>&lt;span&gt;</code> <code>&lt;strong&gt;</code> <code>&lt;summary&gt;</code> <code>&lt;table&gt;</code> <code>&lt;tbody&gt;</code> <code>&lt;td&gt;</code> <code>&lt;tfoot&gt;</code> <code>&lt;th&gt;</code> <code>&lt;thead&gt;</code> <code>&lt;time&gt;</code> <code>&lt;title&gt;</code> <code>&lt;tr&gt;</code> <code>&lt;ul&gt;</code></dd>
+          <dt><strong>CSS-свойства (<span id="property-count">56</span>)</strong></dt>
+          <dd class="tokens"><code>align-items</code> <code>background</code> <code>background-color</code> <code>border</code> <code>border-bottom</code> <code>border-collapse</code> <code>border-left</code> <code>border-radius</code> <code>border-right</code> <code>border-top</code> <code>box-shadow</code> <code>box-sizing</code> <code>caption-side</code> <code>clear</code> <code>color</code> <code>cursor</code> <code>display</code> <code>flex-direction</code> <code>flex-shrink</code> <code>flex-wrap</code> <code>float</code> <code>font-family</code> <code>font-size</code> <code>font-style</code> <code>font-weight</code> <code>gap</code> <code>height</code> <code>justify-content</code> <code>letter-spacing</code> <code>line-height</code> <code>list-style-image</code> <code>list-style-type</code> <code>margin</code> <code>margin-bottom</code> <code>margin-top</code> <code>max-width</code> <code>object-fit</code> <code>outline</code> <code>outline-offset</code> <code>overflow-wrap</code> <code>overflow-x</code> <code>padding</code> <code>padding-bottom</code> <code>padding-left</code> <code>scroll-behavior</code> <code>scroll-margin-top</code> <code>tab-size</code> <code>table-layout</code> <code>text-align</code> <code>text-decoration</code> <code>text-transform</code> <code>text-underline-offset</code> <code>transition</code> <code>vertical-align</code> <code>white-space</code> <code>width</code></dd>
+        </dl>
+      </section>
+    </article>
+    <hr>
+    <footer class="footer">
+      <small>Лабораторная работа № 1 по HTML и CSS · Вариант 7</small>
+      <a class="back-top" href="#top">↑ К началу страницы</a>
+    </footer>
+  </main>
+</body>
+</html>
